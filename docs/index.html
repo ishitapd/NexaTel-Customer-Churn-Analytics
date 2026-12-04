@@ -569,6 +569,10 @@
     const CHARTS = {};
     let currentPage = "page1";
     let currentSegment = "All";
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("anim") === "0") {
+      Chart.defaults.animation = false;
+    }
 
     function fmtINR_M(v) {
       if (v >= 1e6) return "₹ " + (v / 1e6).toFixed(2) + "M";
@@ -883,6 +887,12 @@
     });
 
     renderAll();
+
+    const initPage = urlParams.get("page");
+    if (initPage) {
+      const targetBtn = document.querySelector(`.tab-btn[data-page="${initPage}"]`);
+      if (targetBtn) targetBtn.click();
+    }
   </script>
 </body>
 </html>

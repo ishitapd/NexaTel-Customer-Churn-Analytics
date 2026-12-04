@@ -36,6 +36,7 @@ NexaTel_Customer_Churn_Analytics/
 │
 ├── outputs/
 │   ├── charts/                                # 17 exported PNG charts (Phase 1, 2, 3)
+│   ├── dashboard_screenshots/                 # 5-page interactive dashboard screenshots
 │   └── tables/                                # Cleaning logs, column profiles & KPI summary CSVs
 │
 ├── dashboard/
@@ -131,6 +132,18 @@ NexaTel_Customer_Churn_Analytics/
 3. **Service & Support:** FCR & Resolution Time SLA Gauges, FCR by Ticket Category, Complaints by Type & Status, Churn by Complaint Status.
 4. **Network & Regional:** India State Churn Map, Top 10 States by Churned Customers, Churn by City Tier, Top 10 States by Dropped Call Rate %.
 5. **Campaigns & Revenue:** MRR, Revenue Lost, Contract Renewal %, Campaign Retention %, Campaign Effectiveness, Outcome Split Donut, Renewal by Contract Type, Revenue Lost by Segment.
+
+#### Interactive Dashboard Preview ([Open Live Dashboard](https://ishitapd.github.io/NexaTel-Customer-Churn-Analytics/))
+
+![Page 1 — Executive Overview](outputs/dashboard_screenshots/page1_executive_overview.png)
+
+| Page 2 — Customer & Segment | Page 3 — Service & Support |
+|---|---|
+| ![Page 2 — Customer & Segment](outputs/dashboard_screenshots/page2_customer_segment.png) | ![Page 3 — Service & Support](outputs/dashboard_screenshots/page3_service_support.png) |
+
+| Page 4 — Network & Regional | Page 5 — Campaigns & Revenue |
+|---|---|
+| ![Page 4 — Network & Regional](outputs/dashboard_screenshots/page4_network_regional.png) | ![Page 5 — Campaigns & Revenue](outputs/dashboard_screenshots/page5_campaigns_revenue.png) |
 
 ---
 

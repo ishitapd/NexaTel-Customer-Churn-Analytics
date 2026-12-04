@@ -1,0 +1,19 @@
+table,column,issue,action,rows_affected,reason
+customers,customer_id,duplicate rows,drop_duplicates(keep=first),76,Issue log confirms 76 duplicate customer_ids; keep first occurrence.
+customers,customer_status,inconsistent capitalisation,str.title(),19000,Ensure consistent values: Active / Churned
+customers,customer_segment,inconsistent capitalisation,str.title(),19000,Ensure Mass / Value / Premium / Enterprise
+customers,annual_income_inr,missing values,add flag column income_missing_flag,950,Do not impute income — flag for exclusion in income-based KPIs.
+customers,age,impossible age,add flag column age_invalid_flag,23,Rows retained; flagged for exclusion in age-based analysis.
+customers,city_name,inconsistent capitalisation,str.strip().str.title(),19000,Align city_name with cities reference table.
+customers,phone_number,invalid phone,add flag column phone_invalid_flag,19000,PII field — do not remove; flag for contact-channel analysis.
+customers,pin_code,invalid PIN,add flag column pin_invalid_flag,190,PIN codes used for regional mapping — invalid ones excluded from geo analysis.
+billing,invoice_id,duplicate invoices,drop_duplicates(keep=first),344,Issue log says 344 duplicate invoices. Exact row dups — safe to remove.
+billing,total_amount_inr,negative invoice,add flag column negative_amount_flag,229,"Negative amounts may be credit notes — flagged, not removed."
+billing,billing_date,future billing date,add flag column future_date_flag,100,Future-dated invoices excluded from historical revenue analysis.
+billing,gst_amount_inr,incorrect GST,add flag column gst_error_flag,1129,GST flagged for finance review — not corrected analytically.
+payments,payment_id,duplicate payments,drop_duplicates(keep=first),276,Issue log says 276 duplicate payments — exact row dups removed.
+payments,invoice_id,broken FK to billing,add flag column broken_fk_flag,184,Issue log says 184 broken FKs. Flagged — do not delete (may be timing lag).
+subscriptions,plan_id,null plan_id,add flag column null_plan_flag,41,"Issue log says 41 null plan_ids — flagged, not removed."
+subscriptions,subscription_status,case inconsistency,str.title(),20523,Standardise values.
+subscriptions,subscription_status,invalid category,add flag column invalid_status_flag,3593,Issue log says 102 rows with invalid category — flagged.
+support_tickets,resolution_hours,negative resolution hours,add flag column neg_resolution_flag,0,Negative resolution times are impossible — flagged for exclusion from KPI 8.

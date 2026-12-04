@@ -1,0 +1,15 @@
+# Exclude raw and cleaned customer-level CSV datasets per PRD Section 5 (data privacy & size)
+data/raw/*.csv
+data/cleaned/*.csv
+
+# Jupyter & Python artifacts
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# OS / Editor temporary files
+Thumbs.db
+.DS_Store
+~$*.docx
+~$*.xlsx

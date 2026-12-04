@@ -1,0 +1,19 @@
+NEXATEL CUSTOMER CHURN ANALYTICS
+PHASE 1 — DATA QUALITY REPORT
+Prepared: 10 November 2026
+
+DATASET OVERVIEW
+24 CSV files inspected | Total rows: 756,952
+
+MAJOR ISSUES (customers): duplicate_ids=76,
+missing_email=745, impossible_age=23
+
+MAJOR ISSUES (billing): duplicate_invoices=344,
+negative_amounts=229
+
+MAJOR ISSUES (payments): duplicate_payments=276
+
+MAJOR ISSUES (subscriptions): null_plan_id=41
+
+STATUS: Ready for Phase 2 EDA.
+All cleaned files saved to /data/cleaned/

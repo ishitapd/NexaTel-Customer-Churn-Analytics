@@ -1,0 +1,11 @@
+KPI,Name,Value,Target,Status
+KPI 1,Avg Monthly Churn Rate,0.605%,< 2.1%,✅
+KPI 2,Customer Retention Rate,92.58%,—,—
+KPI 3,ARPU (Monthly),₹884.91,—,—
+KPI 4,"CLV (Illustrative, 60% margin)","₹87,795.55",—,ASSUMED
+KPI 5,Monthly Revenue Lost to Churn,"₹2,404,571",—,—
+KPI 6,MRR,"₹13,842,585 (₹1.38 Cr)",—,—
+KPI 7,FCR (all tickets),40.41%,> 78%,⚠️
+KPI 8,Avg Resolution Time,16.04 hours,< 24h,✅
+KPI 9,Contract Renewal Rate,80.10%,> 88%,⚠️
+KPI 10,Avg Customer Tenure (Active),87.1 months (7.3 yrs),—,—

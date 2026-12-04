@@ -20,59 +20,51 @@
       --muted: #6B7280;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
+    html, body {
       font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
+      line-height: 1.35;
     }
+
+    /* Desktop: lock entire dashboard into 1 full screen per page (like Power BI) */
+    @media (min-width: 1025px) {
+      html, body { height: 100vh; overflow: hidden; }
+      body { display: flex; flex-direction: column; }
+    }
+
     /* Top Header */
     .topbar {
       background: linear-gradient(135deg, #00264d 0%, #003366 60%, #004c8c 100%);
       color: #fff;
-      padding: 14px 24px;
+      padding: 8px 22px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
-      position: sticky;
-      top: 0;
-      z-index: 50;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      flex-shrink: 0;
     }
-    .brand h1 {
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-    }
-    .brand p {
-      font-size: 0.78rem;
-      color: #CBD5E1;
-      margin-top: 2px;
-    }
-    .controls {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+    .brand h1 { font-size: 1.08rem; font-weight: 700; letter-spacing: 0.2px; }
+    .brand p { font-size: 0.74rem; color: #CBD5E1; margin-top: 1px; }
+    .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .slicer-box {
       background: #fff;
       color: var(--navy);
-      padding: 5px 10px;
+      padding: 4px 9px;
       border-radius: 6px;
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.85rem;
+      gap: 7px;
+      font-size: 0.8rem;
       font-weight: 600;
     }
     .slicer-box select {
       border: 1px solid #CBD5E1;
       border-radius: 4px;
-      padding: 4px 8px;
-      font-size: 0.85rem;
+      padding: 3px 6px;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--navy);
       background: #F8FAFC;
@@ -82,10 +74,10 @@
       background: rgba(255,255,255,0.14);
       color: #fff;
       border: 1px solid rgba(255,255,255,0.28);
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 6px;
       text-decoration: none;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 600;
       transition: background 0.15s;
     }
@@ -95,17 +87,18 @@
     .nav-tabs {
       background: #fff;
       border-bottom: 1px solid var(--border);
-      padding: 0 24px;
+      padding: 0 22px;
       display: flex;
       gap: 4px;
       overflow-x: auto;
+      flex-shrink: 0;
     }
     .tab-btn {
       background: transparent;
       border: none;
       border-bottom: 3px solid transparent;
-      padding: 12px 16px;
-      font-size: 0.88rem;
+      padding: 8px 14px;
+      font-size: 0.83rem;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
@@ -121,22 +114,35 @@
 
     /* Main Container */
     .container {
-      max-width: 1400px;
+      width: 100%;
+      max-width: 1480px;
       margin: 0 auto;
-      padding: 18px 20px 32px;
+      padding: 10px 18px 8px;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
     }
-    .page-panel { display: none; }
-    .page-panel.active { display: block; }
+    .page-panel {
+      display: none;
+      flex: 1;
+      min-height: 0;
+    }
+    .page-panel.active {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
 
     /* Insight Banner */
     .insight-bar {
       background: #EEF5FC;
       border-left: 4px solid var(--blue);
       border-radius: 6px;
-      padding: 10px 14px;
-      margin-bottom: 16px;
-      font-size: 0.86rem;
+      padding: 6px 12px;
+      font-size: 0.79rem;
       color: #1E3A5F;
+      flex-shrink: 0;
     }
     .insight-bar strong { color: var(--navy); }
 
@@ -144,68 +150,59 @@
     .kpi-grid-5 {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 14px;
-      margin-bottom: 16px;
+      gap: 10px;
+      flex-shrink: 0;
     }
     .kpi-grid-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 16px;
+      gap: 10px;
+      flex-shrink: 0;
     }
-    .grid-2 {
+    .row-flex {
+      flex: 1;
+      min-height: 0;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-bottom: 16px;
+      gap: 10px;
     }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-    .grid-62-38 {
-      display: grid;
-      grid-template-columns: 1.6fr 1fr;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-
-    @media (max-width: 1024px) {
-      .kpi-grid-5, .kpi-grid-4 { grid-template-columns: repeat(2, 1fr); }
-      .grid-2, .grid-3, .grid-62-38 { grid-template-columns: 1fr; }
-    }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-62-38 { grid-template-columns: 1.6fr 1fr; }
 
     /* Cards */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 14px 16px;
-      box-shadow: 0 2px 6px rgba(0, 30, 60, 0.05);
+      padding: 10px 13px;
+      box-shadow: 0 2px 5px rgba(0, 30, 60, 0.05);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
     }
     .kpi-card {
       text-align: center;
-      padding: 16px 12px;
+      padding: 9px 10px;
+      justify-content: center;
     }
     .kpi-title {
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: #555;
-      margin-bottom: 8px;
+      margin-bottom: 3px;
       text-transform: uppercase;
       letter-spacing: 0.3px;
     }
     .kpi-value {
-      font-size: 1.85rem;
+      font-size: 1.48rem;
       font-weight: 700;
       color: var(--navy);
+      line-height: 1.15;
     }
     .kpi-sub {
-      font-size: 0.74rem;
+      font-size: 0.70rem;
       color: var(--muted);
-      margin-top: 4px;
+      margin-top: 2px;
     }
     .c-navy { color: var(--navy); }
     .c-red { color: var(--red); }
@@ -213,61 +210,72 @@
     .c-amber { color: var(--amber); }
 
     .chart-title {
-      font-size: 0.92rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--navy);
-      margin-bottom: 10px;
+      margin-bottom: 6px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-shrink: 0;
     }
     .chart-title span.tag {
-      font-size: 0.72rem;
+      font-size: 0.69rem;
       font-weight: 600;
       background: #F1F5F9;
       color: #475569;
-      padding: 2px 8px;
-      border-radius: 12px;
+      padding: 2px 7px;
+      border-radius: 10px;
     }
     .chart-wrap {
       position: relative;
-      height: 280px;
+      flex: 1;
+      min-height: 0;
       width: 100%;
     }
-    .chart-wrap.tall { height: 320px; }
     .gauge-wrap {
       position: relative;
-      height: 195px;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
     }
     .gauge-center {
       position: absolute;
-      bottom: 34px;
+      bottom: 12%;
       text-align: center;
+      pointer-events: none;
     }
-    .gauge-center .val { font-size: 1.7rem; font-weight: 700; }
-    .gauge-center .tgt { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+    .gauge-center .val { font-size: 1.45rem; font-weight: 700; line-height: 1.1; }
+    .gauge-center .tgt { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
 
-    /* Table */
-    .table-wrap { overflow-x: auto; }
+    /* Tables */
+    .table-wrap {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: auto;
+    }
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.84rem;
+      font-size: 0.78rem;
     }
     th {
       background: var(--navy);
       color: #fff;
       text-align: left;
-      padding: 9px 10px;
+      padding: 6px 8px;
       font-weight: 600;
+      position: sticky;
+      top: 0;
+      z-index: 2;
     }
     th.num, td.num { text-align: right; }
     td {
-      padding: 8px 10px;
+      padding: 5px 8px;
       border-bottom: 1px solid #EDF2F7;
     }
     tr:nth-child(even) td { background: #F8FAFC; }
@@ -280,11 +288,20 @@
     /* Footer */
     footer {
       text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       color: var(--muted);
-      padding: 16px;
+      padding: 5px 16px;
       border-top: 1px solid var(--border);
       background: #fff;
+      flex-shrink: 0;
+    }
+
+    /* Mobile / Tablet fallback: allow scrolling cleanly with fixed chart heights */
+    @media (max-width: 1024px) {
+      .kpi-grid-5, .kpi-grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-2, .grid-3, .grid-62-38 { grid-template-columns: 1fr; }
+      .chart-wrap, .gauge-wrap { height: 240px; flex: none; }
+      .table-wrap { max-height: 260px; }
     }
   </style>
 </head>
@@ -293,7 +310,7 @@
   <header class="topbar">
     <div class="brand">
       <h1>NexaTel Customer Churn Analytics — Interactive Dashboard</h1>
-      <p id="pageSubtitle">Executive Overview | Analyst: Ishita Prasad | 19,000 Customers &bull; 24 Source Tables</p>
+      <p id="pageSubtitle">Executive Overview | Analyst: Ishita Prasad | Segment: All</p>
     </div>
     <div class="controls">
       <div class="slicer-box">
@@ -322,8 +339,8 @@
 
     <!-- PAGE 1: EXECUTIVE OVERVIEW -->
     <section id="page1" class="page-panel active">
-      <div class="insight-bar" id="p1-insight">
-        <strong>Key Insight:</strong> Snapshot churn stands at 18.45% (3,506 churned of 19,000), while monthly churn exits nearly doubled over the last two years. Protecting high-value Premium &amp; Enterprise subscribers is critical to safeguarding MRR.
+      <div class="insight-bar">
+        <strong>Key Insight:</strong> Snapshot churn stands at 18.45% (3,506 of 19,000), with monthly churn exits climbing to 198 in Mar-2026. Protecting Premium &amp; Enterprise subscribers is vital to safeguarding MRR.
       </div>
       <div class="kpi-grid-5">
         <div class="card kpi-card">
@@ -352,20 +369,20 @@
           <div class="kpi-sub">Churned subscriptions</div>
         </div>
       </div>
-      <div class="grid-62-38">
+      <div class="row-flex grid-62-38">
         <div class="card">
           <div class="chart-title">
             <span>Monthly Churn Trend (Last 24 Months)</span>
             <span class="tag">Churned Customers</span>
           </div>
-          <div class="chart-wrap tall"><canvas id="c-p1-trend"></canvas></div>
+          <div class="chart-wrap"><canvas id="c-p1-trend"></canvas></div>
         </div>
         <div class="card">
           <div class="chart-title">
             <span>Customer Status Split (Active vs Churned)</span>
             <span class="tag">Share %</span>
           </div>
-          <div class="chart-wrap tall"><canvas id="c-p1-donut"></canvas></div>
+          <div class="chart-wrap"><canvas id="c-p1-donut"></canvas></div>
         </div>
       </div>
     </section>
@@ -373,9 +390,9 @@
     <!-- PAGE 2: CUSTOMER & SEGMENT -->
     <section id="page2" class="page-panel">
       <div class="insight-bar">
-        <strong>Key Insight:</strong> Mass segment shows the highest churn rate (26.67%), while Monthly-cycle subscribers churn at over 3x the rate of Annual-plan subscribers (22.54% vs 7.17%). Early tenure (0–11 months) accounts for the largest single wave of attrition.
+        <strong>Key Insight:</strong> Mass segment shows highest churn (26.67%), Monthly plans churn 3x more than Annual (22.54% vs 7.17%), and months 0–11 represent the steepest attrition wave.
       </div>
-      <div class="grid-3">
+      <div class="row-flex grid-3">
         <div class="card">
           <div class="chart-title"><span>Churn Rate (%) by Segment</span></div>
           <div class="chart-wrap"><canvas id="c-p2-seg"></canvas></div>
@@ -389,7 +406,7 @@
           <div class="chart-wrap"><canvas id="c-p2-plan"></canvas></div>
         </div>
       </div>
-      <div class="grid-2">
+      <div class="row-flex grid-2">
         <div class="card">
           <div class="chart-title"><span>Churned Customers by Tenure (12-Month Bands)</span></div>
           <div class="chart-wrap"><canvas id="c-p2-tenure"></canvas></div>
@@ -404,8 +421,8 @@
                   <th class="num">Total</th>
                   <th class="num">Churned</th>
                   <th class="num">Churn %</th>
-                  <th class="num">Avg Tenure (Active)</th>
-                  <th class="num">Avg Tenure (Churned)</th>
+                  <th class="num">Active Tenure</th>
+                  <th class="num">Churned Tenure</th>
                 </tr>
               </thead>
               <tbody></tbody>
@@ -418,9 +435,9 @@
     <!-- PAGE 3: SERVICE & SUPPORT -->
     <section id="page3" class="page-panel">
       <div class="insight-bar">
-        <strong>Key Insight:</strong> Average resolution time (16.04 hrs) meets the &lt;24h SLA, but First Contact Resolution (40.41%) is far below the 78% PRD target across every ticket category. Customers with Unresolved complaints churn at 25.59% vs 18.76% for Resolved.
+        <strong>Key Insight:</strong> Resolution time (16.04 hrs) meets the &lt;24h SLA, but FCR (40.41%) falls far below the 78% target across all ticket categories; Unresolved complaints raise churn to 25.59%.
       </div>
-      <div class="grid-3">
+      <div class="row-flex grid-3" style="flex:0.92;">
         <div class="card">
           <div class="chart-title"><span>First Contact Resolution %</span><span class="tag">Target: &gt;78%</span></div>
           <div class="gauge-wrap">
@@ -446,9 +463,9 @@
           <div class="chart-wrap"><canvas id="c-p3-cat"></canvas></div>
         </div>
       </div>
-      <div class="grid-2">
+      <div class="row-flex grid-2" style="flex:1.08;">
         <div class="card">
-          <div class="chart-title"><span>Complaints Volume by Type &amp; Resolution Status</span></div>
+          <div class="chart-title"><span>Complaints Volume by Type &amp; Status</span></div>
           <div class="chart-wrap"><canvas id="c-p3-comp"></canvas></div>
         </div>
         <div class="card">
@@ -461,23 +478,23 @@
     <!-- PAGE 4: NETWORK & REGIONAL -->
     <section id="page4" class="page-panel">
       <div class="insight-bar">
-        <strong>Key Insight:</strong> Maharashtra (305), Uttar Pradesh (285), and Tamil Nadu (280) lead total churn volume, while Tier-3 cities show the highest churn rate (20.39% vs 17.14% Metro). North-East &amp; hilly states experience the highest dropped-call rates (&gt;3.0%).
+        <strong>Key Insight:</strong> Maharashtra (305), Uttar Pradesh (285), and Tamil Nadu (280) lead churn volume; Tier-3 cities show the highest churn rate (20.39%), while North-East states see &gt;3% dropped calls.
       </div>
-      <div class="grid-2">
+      <div class="row-flex grid-2">
         <div class="card">
           <div class="chart-title"><span>Top 10 States by Churned Customers</span></div>
           <div class="chart-wrap"><canvas id="c-p4-states"></canvas></div>
         </div>
         <div class="card">
-          <div class="chart-title"><span>State Churn Breakdown (Top 12 by Volume)</span></div>
-          <div class="table-wrap" style="max-height:280px; overflow-y:auto;">
+          <div class="chart-title"><span>State Churn Breakdown</span><span class="tag">Scrollable</span></div>
+          <div class="table-wrap">
             <table id="t-p4-states">
               <thead>
                 <tr>
                   <th>State</th>
-                  <th class="num">Total Customers</th>
+                  <th class="num">Total</th>
                   <th class="num">Churned</th>
-                  <th class="num">Churn Rate %</th>
+                  <th class="num">Churn %</th>
                 </tr>
               </thead>
               <tbody></tbody>
@@ -485,7 +502,7 @@
           </div>
         </div>
       </div>
-      <div class="grid-2">
+      <div class="row-flex grid-2">
         <div class="card">
           <div class="chart-title"><span>Churn Rate (%) by City Tier</span></div>
           <div class="chart-wrap"><canvas id="c-p4-tier"></canvas></div>
@@ -500,7 +517,7 @@
     <!-- PAGE 5: CAMPAIGNS & REVENUE -->
     <section id="page5" class="page-panel">
       <div class="insight-bar">
-        <strong>Key Insight:</strong> Retention campaigns successfully save 82.42% of contacted customers (Value Retention leads at 85.32%). Contract renewal stands at 80.10% (below 88% target), dragged down by Smart Home (69.3%) and IoT Solutions (71.3%). Premium churn accounts for nearly half of all monthly revenue lost.
+        <strong>Key Insight:</strong> Retention campaigns retain 82.42% (Value Retention 85.32%), contract renewals lag at 80.10% (Smart Home 69.3%, IoT 71.3%), and Premium churn drives ~50% of revenue lost.
       </div>
       <div class="kpi-grid-4">
         <div class="card kpi-card">
@@ -514,14 +531,13 @@
         <div class="card kpi-card">
           <div class="kpi-title">Contract Renewal Rate (%)</div>
           <div class="kpi-value c-amber" id="k5-cont">-</div>
-          <div class="kpi-sub">PRD Target: &gt;88%</div>
         </div>
         <div class="card kpi-card">
           <div class="kpi-title">Campaign Retention Rate (%)</div>
           <div class="kpi-value c-green" id="k5-camp">-</div>
         </div>
       </div>
-      <div class="grid-2">
+      <div class="row-flex grid-2">
         <div class="card">
           <div class="chart-title"><span>Retention Rate (%) by Campaign</span></div>
           <div class="chart-wrap"><canvas id="c-p5-camp"></canvas></div>
@@ -531,7 +547,7 @@
           <div class="chart-wrap"><canvas id="c-p5-donut"></canvas></div>
         </div>
       </div>
-      <div class="grid-2">
+      <div class="row-flex grid-2">
         <div class="card">
           <div class="chart-title"><span>Contract Renewal Rate (%) by Contract Type</span></div>
           <div class="chart-wrap"><canvas id="c-p5-cont"></canvas></div>
@@ -546,7 +562,7 @@
   </main>
 
   <footer>
-    NexaTel Customer Churn Analytics &bull; Built by <strong>Ishita Prasad</strong> (Junior Data Analyst Assignment) &bull; Aggregated analytics outputs only (no raw customer PII published)
+    NexaTel Customer Churn Analytics &bull; Analyst: <strong>Ishita Prasad</strong> &bull; Aggregated analytics outputs only (no raw PII)
   </footer>
 
   <script>
@@ -561,9 +577,7 @@
     }
 
     function upsertChart(id, config) {
-      if (CHARTS[id]) {
-        CHARTS[id].destroy();
-      }
+      if (CHARTS[id]) CHARTS[id].destroy();
       const ctx = document.getElementById(id);
       if (!ctx) return;
       CHARTS[id] = new Chart(ctx, config);
@@ -571,7 +585,6 @@
 
     function renderAll() {
       const data = window.NEXATEL_DATA[currentSegment];
-      const allData = window.NEXATEL_DATA["All"];
       const c = data.cards;
 
       // Page 1 KPIs
@@ -595,14 +608,14 @@
             backgroundColor: "rgba(192,0,0,0.1)",
             fill: true,
             tension: 0.25,
-            pointRadius: 3.5,
+            pointRadius: 3,
             pointBackgroundColor: "#C00000"
           }]
         },
         options: {
           responsive: true, maintainAspectRatio: false,
           plugins: { legend: { display: false } },
-          scales: { y: { beginAtZero: true } }
+          scales: { y: { beginAtZero: true }, x: { ticks: { font: { size: 10 }, maxTicksLimit: 12 } } }
         }
       });
 
@@ -619,11 +632,11 @@
         },
         options: {
           responsive: true, maintainAspectRatio: false, cutout: "58%",
-          plugins: { legend: { position: "bottom" } }
+          plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } } }
         }
       });
 
-      // Page 2: Churn by Segment
+      // Page 2
       const segRows = data.segment_table;
       upsertChart("c-p2-seg", {
         type: "bar",
@@ -634,41 +647,35 @@
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
       });
 
-      // Page 2: Billing Cycle
       const bcLabels = Object.keys(data.billing_cycle_churn);
-      const bcVals = bcLabels.map(k => data.billing_cycle_churn[k]);
       upsertChart("c-p2-cycle", {
         type: "bar",
         data: {
           labels: bcLabels,
-          datasets: [{ label: "Churn Rate %", data: bcVals, backgroundColor: ["#2E7D32", "#C00000"], borderRadius: 4 }]
+          datasets: [{ label: "Churn Rate %", data: bcLabels.map(k => data.billing_cycle_churn[k]), backgroundColor: ["#2E7D32", "#C00000"], borderRadius: 4 }]
         },
         options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true } } }
       });
 
-      // Page 2: ARPU by Plan
       upsertChart("c-p2-plan", {
         type: "bar",
         data: {
           labels: data.arpu_by_plan.labels,
           datasets: [{ label: "ARPU (INR)", data: data.arpu_by_plan.values, backgroundColor: "#005F9E", borderRadius: 4 }]
         },
-        options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true } } }
+        options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true }, y: { ticks: { font: { size: 10 } } } } }
       });
 
-      // Page 2: Tenure Bands
       upsertChart("c-p2-tenure", {
         type: "bar",
         data: {
           labels: data.tenure_bins.labels,
           datasets: [{ label: "Churned Customers", data: data.tenure_bins.values, backgroundColor: "#C00000", borderRadius: 3 }]
         },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true }, x: { ticks: { font: { size: 10 } } } } }
       });
 
-      // Page 2 Summary Table
-      const tbody2 = document.querySelector("#t-p2-summary tbody");
-      tbody2.innerHTML = segRows.map(r => `
+      document.querySelector("#t-p2-summary tbody").innerHTML = segRows.map(r => `
         <tr>
           <td><strong>${r.segment}</strong></td>
           <td class="num">${r.total.toLocaleString("en-IN")}</td>
@@ -688,7 +695,7 @@
         </tr>
       `;
 
-      // Page 3: Gauges (Semi-Doughnut)
+      // Page 3
       document.getElementById("g-fcr-val").textContent = c.fcr_rate.toFixed(2) + "%";
       upsertChart("c-p3-fcr-gauge", {
         type: "doughnut",
@@ -701,7 +708,7 @@
         },
         options: {
           responsive: true, maintainAspectRatio: false,
-          rotation: -90, circumference: 180, cutout: "72%",
+          rotation: -90, circumference: 180, cutout: "70%",
           plugins: { legend: { display: false }, tooltip: { enabled: false } }
         }
       });
@@ -718,12 +725,11 @@
         },
         options: {
           responsive: true, maintainAspectRatio: false,
-          rotation: -90, circumference: 180, cutout: "72%",
+          rotation: -90, circumference: 180, cutout: "70%",
           plugins: { legend: { display: false }, tooltip: { enabled: false } }
         }
       });
 
-      // Page 3: FCR by Category
       const catLabels = Object.keys(data.fcr_by_category);
       upsertChart("c-p3-cat", {
         type: "bar",
@@ -731,10 +737,9 @@
           labels: catLabels,
           datasets: [{ label: "FCR %", data: catLabels.map(k => data.fcr_by_category[k]), backgroundColor: "#005F9E", borderRadius: 3 }]
         },
-        options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, max: 100 } } }
+        options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, max: 100 }, y: { ticks: { font: { size: 9.5 } } } } }
       });
 
-      // Page 3: Stacked Complaints
       upsertChart("c-p3-comp", {
         type: "bar",
         data: {
@@ -746,12 +751,11 @@
         },
         options: {
           indexAxis: "y", responsive: true, maintainAspectRatio: false,
-          scales: { x: { stacked: true }, y: { stacked: true } },
-          plugins: { legend: { position: "top" } }
+          scales: { x: { stacked: true }, y: { stacked: true, ticks: { font: { size: 10 } } } },
+          plugins: { legend: { position: "top", labels: { boxWidth: 12, font: { size: 10 } } } }
         }
       });
 
-      // Page 3: Churn by Complaint Status
       const csLabels = Object.keys(data.churn_by_complaint_status).sort().reverse();
       upsertChart("c-p3-status-churn", {
         type: "bar",
@@ -767,7 +771,7 @@
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
       });
 
-      // Page 4: Top States Churned
+      // Page 4
       const stLabels = Object.keys(data.top_states_churned);
       upsertChart("c-p4-states", {
         type: "bar",
@@ -775,11 +779,10 @@
           labels: stLabels,
           datasets: [{ label: "Churned Customers", data: stLabels.map(k => data.top_states_churned[k]), backgroundColor: "#C00000", borderRadius: 3 }]
         },
-        options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true } } }
+        options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true }, y: { ticks: { font: { size: 10 } } } } }
       });
 
-      // Page 4: States Table
-      document.querySelector("#t-p4-states tbody").innerHTML = data.all_states.slice(0, 15).map(r => `
+      document.querySelector("#t-p4-states tbody").innerHTML = data.all_states.map(r => `
         <tr>
           <td><strong>${r.state}</strong></td>
           <td class="num">${r.total.toLocaleString("en-IN")}</td>
@@ -788,7 +791,6 @@
         </tr>
       `).join("");
 
-      // Page 4: City Tier
       const trOrder = ["Tier-3", "Tier-2", "Metro"].filter(k => k in data.city_tier_churn);
       upsertChart("c-p4-tier", {
         type: "bar",
@@ -799,7 +801,6 @@
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
       });
 
-      // Page 4: Dropped Call Rate
       const drLabels = Object.keys(data.top_states_dropped);
       upsertChart("c-p4-drop", {
         type: "bar",
@@ -807,16 +808,15 @@
           labels: drLabels,
           datasets: [{ label: "Avg Dropped Call Rate %", data: drLabels.map(k => data.top_states_dropped[k]), backgroundColor: "#E67E22", borderRadius: 3 }]
         },
-        options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true } } }
+        options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true }, y: { ticks: { font: { size: 10 } } } } }
       });
 
-      // Page 5 Cards
+      // Page 5
       document.getElementById("k5-mrr").textContent = fmtINR_M(c.mrr);
       document.getElementById("k5-lost").textContent = fmtINR_M(c.rev_lost);
       document.getElementById("k5-cont").textContent = c.contract_renewal_rate.toFixed(2) + "%";
       document.getElementById("k5-camp").textContent = c.campaign_retention_rate.toFixed(2) + "%";
 
-      // Page 5: Retention by Campaign
       const cmLabels = Object.keys(data.campaign_by_name);
       upsertChart("c-p5-camp", {
         type: "bar",
@@ -824,20 +824,18 @@
           labels: cmLabels,
           datasets: [{ label: "Retention Rate %", data: cmLabels.map(k => data.campaign_by_name[k]), backgroundColor: "#2E7D32", borderRadius: 3 }]
         },
-        options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, max: 100 } } }
+        options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, max: 100 }, y: { ticks: { font: { size: 10 } } } } }
       });
 
-      // Page 5: Campaign Donut
       upsertChart("c-p5-donut", {
         type: "doughnut",
         data: {
           labels: ["Yes (" + data.campaign_split.Yes.toLocaleString("en-IN") + ")", "No (" + data.campaign_split.No.toLocaleString("en-IN") + ")"],
           datasets: [{ data: [data.campaign_split.Yes, data.campaign_split.No], backgroundColor: ["#2E7D32", "#C00000"], borderWidth: 2 }]
         },
-        options: { responsive: true, maintainAspectRatio: false, cutout: "58%", plugins: { legend: { position: "bottom" } } }
+        options: { responsive: true, maintainAspectRatio: false, cutout: "58%", plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } } } }
       });
 
-      // Page 5: Contract Renewal by Type
       const ctLabels = Object.keys(data.contract_by_type);
       upsertChart("c-p5-cont", {
         type: "bar",
@@ -845,10 +843,9 @@
           labels: ctLabels,
           datasets: [{ label: "Renewal Rate %", data: ctLabels.map(k => data.contract_by_type[k]), backgroundColor: "#005F9E", borderRadius: 3 }]
         },
-        options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, max: 100 } } }
+        options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, max: 100 }, y: { ticks: { font: { size: 10 } } } } }
       });
 
-      // Page 5: Revenue Lost by Segment (sorted desc)
       const revRows = [...segRows].sort((a, b) => b.rev_lost - a.rev_lost);
       upsertChart("c-p5-rev", {
         type: "bar",
@@ -860,7 +857,7 @@
       });
     }
 
-    // Tab switching
+    // Tab switching + resize charts cleanly inside newly visible viewport
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -870,6 +867,9 @@
         document.getElementById(currentPage).classList.add("active");
         document.getElementById("pageSubtitle").textContent =
           btn.dataset.title + " | Analyst: Ishita Prasad | Segment: " + currentSegment;
+        requestAnimationFrame(() => {
+          Object.values(CHARTS).forEach(ch => ch && ch.resize());
+        });
       });
     });
 

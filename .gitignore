@@ -1,0 +1,19 @@
+# Exclude raw and cleaned customer-level CSV datasets (data privacy & size)
+data/raw/*.csv
+data/cleaned/*.csv
+
+# Local helper/setup files not part of deliverables
+START_JUPYTER.bat
+documentation/Phase4_PowerBI_Guide_IshitaPrasad.md
+
+# Jupyter & Python artifacts
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# OS / Editor temporary files
+Thumbs.db
+.DS_Store
+~$*.docx
+~$*.xlsx
